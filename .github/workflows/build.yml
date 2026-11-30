@@ -33,10 +33,14 @@ jobs:
           pmbootstrap config extra_packages "mesa-dri-gallium,postmarketos-tweaks"
           pmbootstrap config service_manager systemd
           pmbootstrap pull
-          cp -rf device/* "$PMAPORTS/device/testing/device-samsung-gta2slte/"
-          cp -rf kernel/* "$PMAPORTS/device/testing/linux-postmarketos-qcom-msm89x7/"
-          if [ -d "$PMAPORTS/temp/libcamera" ]; then cp -rf libcamera/* "$PMAPORTS/temp/libcamera/"; fi
-          if [ -d "$PMAPORTS/main/libcamera" ]; then cp -rf libcamera/* "$PMAPORTS/main/libcamera/"; fi
+          DEV_DIR=$(find "$PMAPORTS/device" -maxdepth 2 -name "device-samsung-gta2slte" | head -n 1)
+          KERN_DIR=$(find "$PMAPORTS/device" -maxdepth 2 -name "linux-postmarketos-qcom-msm89x7" | head -n 1)
+          echo "DEV_DIR=$DEV_DIR"
+          echo "KERN_DIR=$KERN_DIR"
+          cp -rf device/* "$DEV_DIR/"
+          cp -rf kernel/* "$KERN_DIR/"
+          LIBCAM_DIR=$(find "$PMAPORTS" -maxdepth 2 -name "libcamera" | head -n 1)
+          if [ -n "$LIBCAM_DIR" ]; then cp -rf libcamera/* "$LIBCAM_DIR/"; fi
 
       - name: Build image (password 1234)
         run: |
