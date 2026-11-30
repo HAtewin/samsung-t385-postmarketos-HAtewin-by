@@ -31,7 +31,7 @@ jobs:
           pmbootstrap config user user
           pmbootstrap config jobs 3
           pmbootstrap config extra_packages "mesa-dri-gallium,postmarketos-tweaks"
-          pmbootstrap config systemd always
+          pmbootstrap config service_manager systemd
           pmbootstrap pull
           cp -rf device/* "$PMAPORTS/device/testing/device-samsung-gta2slte/"
           cp -rf kernel/* "$PMAPORTS/device/testing/linux-postmarketos-qcom-msm89x7/"
