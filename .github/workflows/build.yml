@@ -16,7 +16,10 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y python3 python3-pip git openssl multipath-tools
-          git clone --depth=1 https://postmarketos.org ~/pmb
+          A="https://gitlab."
+          B="postmarketos.org/"
+          C="postmarketOS/pmbootstrap.git"
+          git clone --depth=1 "$A$B$C" ~/pmb
           sudo ln -sf ~/pmb/pmbootstrap.py /usr/local/bin/pmbootstrap
 
       - name: Configure and patch pmaports
@@ -48,4 +51,3 @@ jobs:
         with:
           name: postmarketos-gta2slte-phosh
           path: out/*
-          
