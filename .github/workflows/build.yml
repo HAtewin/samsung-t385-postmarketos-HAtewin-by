@@ -36,6 +36,7 @@ jobs:
           pmbootstrap config jobs 3
           pmbootstrap config extra_packages "postmarketos-tweaks"
           pmbootstrap config service_manager systemd
+          pmbootstrap checksum device-samsung-gta2slte
 
       - name: Build device package
         run: |
